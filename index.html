@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bizim Hikayemiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google Font (istersen kaldırabilirsin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top left, #ffe5f0 0%, #f4ecff 40%, #fff9f2 100%);
+      --accent: #ff7aa2;
+      --accent-soft: #ffb3c8;
+      --accent-secondary: #ba9cff;
+      --text-main: #3d2b3c;
+      --text-soft: #7a667b;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --border-soft: rgba(255, 255, 255, 0.7);
+      --shadow-soft: 0 18px 45px rgba(104, 73, 111, 0.18);
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --section-padding: 80px;
+      --transition-soft: 0.4s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Küçük pastel süsler (bulanık kalpler / daireler) */
+    .background-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      filter: blur(60px);
+      opacity: 0.65;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+    }
+
+    .shape.shape-1 {
+      width: 260px;
+      height: 260px;
+      background: #ffc1d9;
+      top: -40px;
+      left: -60px;
+    }
+
+    .shape.shape-2 {
+      width: 260px;
+      height: 260px;
+      background: #c8b5ff;
+      top: 35%;
+      right: -80px;
+    }
+
+    .shape.shape-3 {
+      width: 260px;
+      height: 260px;
+      background: #ffe7c7;
+      bottom: -80px;
+      left: 10%;
+    }
+
+    /* Genel bölüm stilleri */
+    section {
+      padding: var(--section-padding) 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-soft);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 2.2vw + 1.2rem, 2.4rem);
+      margin-top: 16px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-subtitle {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--text-soft);
+      font-size: 0.96rem;
+    }
+
+    /* Basit fade-in animasyonu */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bölüm: Hero */
+    .hero {
+      padding-top: 90px;
+      padding-bottom: 80px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .hero-kicker-heart {
+      font-size: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 3vw + 1.4rem, 3.2rem);
+      margin: 18px 0 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title span.names {
+      background: linear-gradient(120deg, #ff7aa2, #ba9cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 26px 24px 24px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 236, 247, 0.98));
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card-label {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero-card-quote {
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .hero-card-heart {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff 0%, #ffb9d2 40%, #ff7aa2 100%);
+      position: absolute;
+      right: -10px;
+      top: -18px;
+      opacity: 0.9;
+    }
+
+    /* Bölüm: Biz Kimiz */
+    .about-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 26px 24px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(103, 75, 111, 0.12);
+    }
+
+    .about-names {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .about-highlight {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* Bölüm: Aramızdaki Mesafe */
+    .distance-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .distance-card {
+      padding: 24px 22px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 32px rgba(111, 80, 121, 0.12);
+    }
+
+    .distance-label {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .distance-days {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      background: linear-gradient(120deg, #ff7aa2, #ba9cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .distance-sub {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .distance-note {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .distance-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 12px;
+    }
+
+    .distance-icon-card {
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255, 245, 252, 0.95), rgba(239, 225, 255, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .distance-icon {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .distance-icon-title {
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .distance-icon-text {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* Bölüm: Bizim Anlarımız (Timeline) */
+    .timeline {
+      display: grid;
+      gap: 20px;
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(255, 176, 206, 0.7), rgba(186, 156, 255, 0.7));
+      opacity: 0.5;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 48px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #ff9ebb;
+      box-shadow: 0 0 0 4px rgba(255, 176, 206, 0.4);
+    }
+
+    .timeline-card {
+      padding: 16px 18px 15px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 26px rgba(106, 75, 115, 0.1);
+    }
+
+    .timeline-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .timeline-meta {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .timeline-text {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Bölüm: Onu Bu Kadar Özel Yapan Şeyler */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .trait-card {
+      padding: 16px 16px 15px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 26px rgba(106, 75, 115, 0.07);
+      transition: transform var(--transition-soft), box-shadow var(--transition-soft), background 0.3s ease;
+      cursor: default;
+    }
+
+    .trait-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(103, 76, 117, 0.16);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .trait-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .trait-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .trait-text {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    /* Bölüm: Alıntılar / Sözler Slider */
+    .quotes-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .quotes-slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 244, 250, 0.96), rgba(238, 227, 255, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 24px 24px;
+      min-height: 130px;
+    }
+
+    .quote-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .quote-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quote-text {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .quote-author {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      text-align: right;
+    }
+
+    .quotes-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quotes-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(186, 156, 255, 0.6);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .quotes-dot.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      transform: scale(1.1);
+    }
+
+    /* Bölüm: Yarınlarımız */
+    .future-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .future-text-card {
+      padding: 24px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(106, 76, 117, 0.12);
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .future-icons {
+      display: grid;
+      gap: 12px;
+    }
+
+    .future-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .future-icon-row span.icon {
+      font-size: 1.35rem;
+    }
+
+    /* Son Mesaj ve Footer */
+    .final-note {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 24px 22px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(112, 79, 124, 0.14);
+    }
+
+    .final-note-text {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .final-note-sub {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 12px 26px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    footer span.heart {
+      color: #ff667d;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .distance-grid,
+      .future-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      section {
+        padding: 64px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .timeline::before {
+        left: 14px;
+      }
+
+      .timeline-item {
+        padding-left: 42px;
+      }
+
+      .timeline-dot {
+        left: 6px;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .final-note {
+        padding-inline: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Arka plan şekilleri (bulanık kalpler / pastel yuvarlaklar) -->
+  <div class="background-shapes" aria-hidden="true">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Bölüm: Hero / Karşılama -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner fade-in">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-kicker-heart">✨</span>
+            <span>Uzak mesafe, yakın kalpler</span>
+          </div>
+
+          <!-- Buradaki isimleri değiştirerek kendi hikayeni yazabilirsin -->
+          <h1 class="hero-title">
+            <span class="names">Sude</span> ile <span class="names">Turaç</span>'ın Hikayesi
+          </h1>
+
+          <!-- Bu romantik sloganı da istediğin gibi değiştirebilirsin -->
+          <p class="hero-subtitle">
+            Aynı gökyüzünün altında, iki kalp, bir aşk.
+          </p>
+
+          <div class="hero-meta">
+            <div class="hero-pill">
+              <span class="hero-pill-dot"></span>
+              <span>Uzak mesafe ilişkisi</span>
+            </div>
+            <div class="hero-pill">
+              <span class="hero-pill-dot"></span>
+              <span>Her gün biraz daha yakınlaşan iki dünya</span>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="hero-card">
+            <div class="hero-card-heart" aria-hidden="true"></div>
+            <p class="hero-card-label">Kalbimden Not</p>
+            <!-- Burayı da dilediğin gibi düzenleyebilirsin -->
+            <p class="hero-card-quote">
+              Ne kadar uzakta olursak olalım, kalbim her gün sana yeniden âşık oluyor.
+            </p>
+            <div class="hero-card-meta">
+              <span>Senin için küçük bir web hikayesi 💌</span>
+              <span>Şu an bunu okuyorsan, gülümsüyorsundur umarım.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Biz Kimiz -->
+  <section id="biz-kimiz">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          <span>Biz Kimiz?</span>
+        </div>
+        <h2 class="section-title">İki Şehir, Tek Hikaye</h2>
+        <p class="section-subtitle">
+          İki farklı noktadan aynı yöne bakan, birbirini her koşulda seçen iki kalp.
+        </p>
+      </div>
+
+      <div class="about-content fade-in">
+        <!-- Burayı kendi tanışma hikayenle düzenleyebilirsin -->
+        <p class="about-names">
+          <span class="about-highlight">Sude</span> ve
+          <span class="about-highlight">Turaç</span>,
+          tesadüf gibi görünen ama aslında kader olan bir anda kesişen iki yol.
+        </p>
+        <p class="about-text">
+          İlk kelimelerimizi paylaştığımız günü hatırladığımda hâlâ içimde aynı sıcaklık dolaşıyor.
+          Uzak şehirlerde, farklı hayatların içinde olsak da, birbirimizi bulduğumuz anda dünya biraz daha anlamlı oldu.
+          Sen gülünce, ekrana bile sığmayan bir mutluluk geliyor içime. Benim en güzel tesadüfüm, en güvenli limanım ve
+          yorulduğumda sığınmak istediğim tek yer hep sen oldun. Seninle tamamlanıyor, seninle yeniden başlıyorum.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Aramızdaki Mesafe -->
+  <section id="uzaklik">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          <span>Aramızdaki Mesafe</span>
+        </div>
+        <h2 class="section-title">Kilometrelerle Anlatılamayan Yakınlık</h2>
+        <p class="section-subtitle">
+          Ekranların, yolların ve mesafelerin ötesinde; aynı duygunun, aynı hikâyenin iki kahramanı.
+        </p>
+      </div>
+
+      <div class="distance-grid fade-in">
+        <div class="distance-card">
+          <p class="distance-label">Birlikte yürümeye başladığımızdan beri</p>
+          <!-- İlişkiye başlama tarihini aşağıdaki data attribute içinde değiştirebilirsin -->
+          <p class="distance-days" id="daysCounter" data-start-date="12-03-2025">
+            0 gün
+          </p>
+          <p class="distance-sub">
+            Bugün, kalplerimizin aynı ritimde attığı <span id="daysLabel">0</span> gün.
+          </p>
+          <!-- Buradaki metinleri de kendi duygularına göre düzenleyebilirsin -->
+          <p class="distance-note">
+            Ne kadar uzakta olsak da, sabah uyandığımda aklımdan geçen ilk şey sen oluyorsun.
+            Gece gözlerimi kapatırken ise, en çok yanımda olmanı diliyorum. Mesafe sadece rakamlardan ibaret,
+            çünkü kalbim hep yanında.
+          </p>
+
+          <div class="distance-meta">
+            <span id="startDateDisplay">Başlangıç tarihi: -</span>
+            <span id="nowDisplay">Şu an: -</span>
+          </div>
+        </div>
+
+        <div class="distance-icon-card">
+          <div>
+            <div class="distance-icon">🌙</div>
+            <div class="distance-icon-title">Aynı Gökyüzü Altında</div>
+            <p class="distance-icon-text">
+              Bazen sen uyurken ben seni düşünüyorum, bazen ikimiz de aynı anda gökyüzüne bakıyoruz.
+              Farklı şehirlerde olsak bile, aynı ayı, aynı yıldızları paylaşıyoruz.
+            </p>
+          </div>
+          <div>
+            <div class="distance-icon-title">Satırlara Sığmayan Özlem</div>
+            <p class="distance-icon-text">
+              Bir gün, bu satırları yan yana oturup birlikte okuduğumuzda sadece gülümseyeceğiz:
+              “Bak, bunları ayrı şehirlerdeyken yazmıştık.” Ve o gün, bütün yollar arkamızda kalacak.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Bizim Anlarımız (Timeline) -->
+  <section id="anilar">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          <span>Bizim Anlarımız</span>
+        </div>
+        <h2 class="section-title">Zaman Çizelgemiz</h2>
+        <p class="section-subtitle">
+          Bazen tek bir mesaj, tek bir bakış ya da tek bir kahkaha; yıllara bedel bir anı bırakır geride.
+        </p>
+      </div>
+
+      <div class="timeline fade-in">
+        <!-- Bu kartlardaki başlık ve yazıları kendi anılarına göre düzenleyebilirsin -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-title">İlk Mesaj</div>
+            <div class="timeline-meta">“Merhaba” deyip kalbimin ritmini değiştirdiğin an.</div>
+            <div class="timeline-text">
+              Basit bir selamla başlayan bir konuşma… Kim derdi ki, kelimeler bu kadar hızlı alışır birbirine?
+              O günden beri her sohbet, biraz daha yakınlaştırdı bizi.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-title">İlk Buluşma</div>
+            <div class="timeline-meta">Ekrandan çıkıp gerçeğe dönüşen bir hayal.</div>
+            <div class="timeline-text">
+              Seni ilk kez gördüğümde, zaman bir anlığına durdu sanki. Fotoğraflardaki gülüşün
+              karşımdaydı ve ben o an anladım: “İşte, iyi ki gelmişim.”
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-title">Beraber İlk Seyahat</div>
+            <div class="timeline-meta">Yolların kısaldığı, kalplerin daha da yakınlaştığı an.</div>
+            <div class="timeline-text">
+              Aynı rotada yürümek, aynı manzaraya bakıp aynı anda gülümsemek…
+              Aslında mesele nereye gittiğimiz değil, yanımda senin olmandı.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-title">En Çok Güldüğümüz An</div>
+            <div class="timeline-meta">İkimizin de nefes alamayacak kadar güldüğü o küçücük an.</div>
+            <div class="timeline-text">
+              Ne söylediğimizi belki hatırlamıyoruz ama hissettiğimiz şeyi biliyorum:
+              “İşte, bu insanla yan yana yaşlanmak istiyorum.” Gülüşünün olduğu her yer, benim için ev gibi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Onu Bu Kadar Özel Yapan Şeyler -->
+  <section id="neden-seviyorum">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          <span>Onu Bu Kadar Özel Yapan Şeyler</span>
+        </div>
+        <h2 class="section-title">Kalbimdeki Tüm Nedenler</h2>
+        <p class="section-subtitle">
+          Bazen tek bir sebep yetmez; binlerce küçük ayrıntı, tek bir büyük “iyi ki”ye dönüşür.
+        </p>
+      </div>
+
+      <div class="grid fade-in">
+        <!-- Bu özellikleri ve yazıları kendi sevgiline göre değiştirebilirsin -->
+        <div class="trait-card">
+          <div class="trait-icon">😊</div>
+          <div class="trait-title">Gülüşü</div>
+          <p class="trait-text">
+            Ne kadar yorgun olursam olayım, bir fotoğrafını görmem ya da sesini duymam yetiyor.
+            Gülüşün, bütün günün en güzel anı oluyor.
+          </p>
+        </div>
+
+        <div class="trait-card">
+          <div class="trait-icon">🤍</div>
+          <div class="trait-title">Anlayışı</div>
+          <p class="trait-text">
+            Kendimi ifade edemediğimi sandığım anlarda bile beni sen anlıyorsun.
+            “Sorun değil, buradayım.” deyişin içimi her seferinde sakinleştiriyor.
+          </p>
+        </div>
+
+        <div class="trait-card">
+          <div class="trait-icon">⏳</div>
+          <div class="trait-title">Sabırlı Oluşu</div>
+          <p class="trait-text">
+            Mesafeye, zamana, koşullara rağmen benden vazgeçmeyişin…
+            Her şeye rağmen “biz” demeye devam edişin, en büyük gücüm.
+          </p>
+        </div>
+
+        <div class="trait-card">
+          <div class="trait-icon">✨</div>
+          <div class="trait-title">Bana İnancı</div>
+          <p class="trait-text">
+            Kendime inanamadığım günlerde bile, gözlerinde bana inanan bir ışık görüyorum.
+            “Sen yaparsın.” deyişin, belki de duyduğum en güzel cümle.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Alıntılar / Sözler -->
+  <section id="sozler">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          <span>Kalpten Satırlar</span>
+        </div>
+        <h2 class="section-title">Sana Dair Sözler</h2>
+        <p class="section-subtitle">
+          Bazı cümleler vardır, okurken bile içi titretir. İşte, sen bana hep o cümleleri hatırlatıyorsun.
+        </p>
+      </div>
+
+      <div class="quotes-wrapper fade-in">
+        <div class="quotes-slider" id="quotesSlider">
+          <!-- Buradaki alıntıları ekleyip çıkarabilir, tamamen kendine özel hâle getirebilirsin -->
+          <div class="quote-item active">
+            <p class="quote-text">
+              “Sen yanımda olmasan da, her şey seni hatırlatıyor.”
+            </p>
+            <p class="quote-author">— Kalbimden geçen sıradan bir gün</p>
+          </div>
+
+          <div class="quote-item">
+            <p class="quote-text">
+              “Mesafe sadece kilometrelerle ölçülür, bizdeki yakınlık ise kalplerle.”
+            </p>
+            <p class="quote-author">— Uzak Mesafe Aşkına Not</p>
+          </div>
+
+          <div class="quote-item">
+            <p class="quote-text">
+              “Sevgi, ‘ne kadar uzaktayız’ değil; ‘buna rağmen hâlâ yanındayım’ diyebilmektir.”
+            </p>
+            <p class="quote-author">— Bilinmeyen</p>
+          </div>
+
+          <div class="quote-item">
+            <p class="quote-text">
+              “Gelecekte bir gün, bugünleri hatırlayıp ‘İyi ki vazgeçmemişiz.’ diyeceğiz.”
+            </p>
+            <p class="quote-author">— Bizim gelecekteki halimiz</p>
+          </div>
+        </div>
+
+        <div class="quotes-dots" id="quotesDots" aria-hidden="true">
+          <div class="quotes-dot active" data-index="0"></div>
+          <div class="quotes-dot" data-index="1"></div>
+          <div class="quotes-dot" data-index="2"></div>
+          <div class="quotes-dot" data-index="3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Yarınlarımız -->
+  <section id="gelecek">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          <span>Yarınlarımız</span>
+        </div>
+        <h2 class="section-title">Aynı Şehirde, Aynı Hayalde</h2>
+        <p class="section-subtitle">
+          Bugün hayalini kurduğumuz şeyler, yarın birlikte yaşayacağımız anılara dönüşecek.
+        </p>
+      </div>
+
+      <div class="future-grid fade-in">
+        <div class="future-text-card">
+          <!-- Bu paragrafı tamamen kendi gelecek hayallerinle değiştirebilirsin -->
+          Bir gün, alarm seslerimiz aynı odada çalacak. Kahvemizi aynı mutfakta yapacak,
+          aynı pencereden aynı manzaraya bakıp birlikte güne başlayacağız. “Acaba ne zaman görüşeceğiz?”
+          sorusunun yerini, “Bugün nereye gitsek?” heyecanı alacak. Aynı şehirde, aynı evde, aynı masada;
+          günün yorgunluğunu birbirimizin omzuna bırakacağız. O zamana kadar, hayallerimizi yanımıza alıp
+          bu yolu birlikte yürümeye devam edeceğiz.
+        </div>
+
+        <div class="future-icons">
+          <div class="future-icon-row">
+            <span class="icon">🏡</span>
+            <span>Birlikte kurulan küçük, sıcak bir ev. İçinde kahkaha, huzur ve bolca “iyi ki sen” olan.</span>
+          </div>
+          <div class="future-icon-row">
+            <span class="icon">✈️</span>
+            <span>Uzak mesafeleri bu kez tatil rotalarına çevirip, el ele yeni şehirler keşfetmek.</span>
+          </div>
+          <div class="future-icon-row">
+            <span class="icon">📸</span>
+            <span>Aynı karede çoğalan fotoğraflar, “Hatırlıyor musun?” diye başlayan güzel cümleler.</span>
+          </div>
+          <div class="future-icon-row">
+            <span class="icon">💍</span>
+            <span>
+              Bir gün, sadece “sevgilim” değil, “eşim” diyeceğim kişiye bakıyor olmanın verdiği huzur.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bölüm: Son Mesaj -->
+  <section id="son-mesaj">
+    <div class="container">
+      <div class="final-note fade-in">
+        <!-- Bu son mesajı tamamen kendi cümlelerinle değiştirebilirsin -->
+        <p class="final-note-text">
+          Bu siteyi senin için hazırladım. Ne kadar uzakta olursak olalım, kalbim hep seninle ve
+          her satırın içinde sana teşekkür ediyorum: “İyi ki varsın, iyi ki benimlesin.” ❤️
+        </p>
+        <p class="final-note-sub">
+          Bir gün, bu satırları yan yana okuyup sadece gülümseyeceğiz. O gün gelene kadar, bu sayfa
+          sana olan özlemimin küçük bir hatırası olsun.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <!-- Buradaki ismi kendi adınla değiştirebilirsin -->
+    <p><span class="heart">♥</span> Turaç tarafından sevgiyle kodlandı.</p>
+  </footer>
+</div>
+
+<!-- Basit Vanilla JS -->
+<script>
+  // /* Bölüm: Sayaç - İlişkiye Başlama Tarihinden Bu Yana Geçen Günler */
+  document.addEventListener("DOMContentLoaded", function () {
+    var counterEl = document.getElementById("daysCounter");
+    if (counterEl) {
+      // Buradaki tarihi data-start-date attribute'undan okuyup değiştirebilirsin (şu an: 12-03-2025, gün-ay-yıl)
+      var startDateStr = counterEl.getAttribute("data-start-date"); // Örn: 12-03-2025
+      var startDate;
+
+      // d-m-yyyy formatını yyyy-mm-dd formatına çevirerek güvenli şekilde Date oluştur
+      if (startDateStr && /^\d{2}-\d{2}-\d{4}$/.test(startDateStr)) {
+        var parts = startDateStr.split("-");
+        // parts[0] = gün, parts[1] = ay, parts[2] = yıl
+        startDate = new Date(parts[2] + "-" + parts[1] + "-" + parts[0] + "T00:00:00");
+      } else {
+        // Eğer farklı bir format girersen, doğrudan Date'e verilir (destekliyorsa çalışır)
+        startDate = new Date(startDateStr + "T00:00:00");
+      }
+
+      var now = new Date();
+
+      var diffMs = now - startDate;
+      var diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      if (!isNaN(diffDays)) {
+        counterEl.textContent = diffDays + " gün";
+        var daysLabel = document.getElementById("daysLabel");
+        if (daysLabel) {
+          daysLabel.textContent = diffDays;
+        }
+      }
+
+      var startDateDisplay = document.getElementById("startDateDisplay");
+      if (startDateDisplay && !isNaN(startDate.getTime())) {
+        startDateDisplay.textContent = "Başlangıç tarihi: " + startDate.toLocaleDateString("tr-TR");
+      }
+
+      var nowDisplay = document.getElementById("nowDisplay");
+      if (nowDisplay) {
+        nowDisplay.textContent = "Şu an: " + now.toLocaleString("tr-TR");
+      }
+    }
+
+    // /* Bölüm: Alıntılar Slider (Basit otomatik geçiş + tıklanabilir noktalar) */
+    var slider = document.getElementById("quotesSlider");
+    var dotsWrapper = document.getElementById("quotesDots");
+
+    if (slider && dotsWrapper) {
+      var quotes = slider.querySelectorAll(".quote-item");
+      var dots = dotsWrapper.querySelectorAll(".quotes-dot");
+      var current = 0;
+      var intervalMs = 6000;
+      var sliderTimer;
+
+      function showQuote(index) {
+        quotes.forEach(function (q, i) {
+          q.classList.toggle("active", i === index);
+        });
+        dots.forEach(function (d, i) {
+          d.classList.toggle("active", i === index);
+        });
+        current = index;
+      }
+
+      function nextQuote() {
+        var next = (current + 1) % quotes.length;
+        showQuote(next);
+      }
+
+      function startAutoSlide() {
+        sliderTimer = setInterval(nextQuote, intervalMs);
+      }
+
+      function resetAutoSlide() {
+        if (sliderTimer) clearInterval(sliderTimer);
+        startAutoSlide();
+      }
+
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          var index = parseInt(dot.getAttribute("data-index"), 10);
+          if (!isNaN(index)) {
+            showQuote(index);
+            resetAutoSlide();
+          }
+        });
+      });
+
+      if (quotes.length > 0) {
+        showQuote(0);
+        startAutoSlide();
+      }
+    }
+
+    // /* Bölüm: Scroll ile Yumuşak Fade-in Efekti */
+    var fadeEls = document.querySelectorAll(".fade-in");
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      fadeEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    } else {
+      // Eski tarayıcılar için: hepsini görünür yap
+      fadeEls.forEach(function (el) {
+        el.classList.add("visible");
+      });
+    }
+  });
+</script>
+</body>
+</html>
+
